@@ -1,0 +1,99 @@
+// The whole database, readable in one place.
+//
+//   User 1 ───< Post 1 ───< Comment >─── 1 User
+//   User >───< Post            through Like: who likes which post
+//   User >───< User            through Follow: who follows whom, once accepted
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  // Stored in lower case, so it is unique whatever capitals are typed.
+  username     String    @unique @db.VarChar(30)
+  // A bcrypt hash. The password itself is never stored.
+  passwordHash String
+  displayName  String    @db.VarChar(40)
+  bio          String    @default("") @db.VarChar(300)
+  // The profile picture is drawn from the username and this number.
+  // Changing the number gives a new picture.
+  avatarSeed   Int       @default(0)
+  // The shared account behind "Look around as a guest".
+  isGuest      Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  posts        Post[]
+  comments     Comment[]
+  likes        Like[]
+  // Rows where this user is the one following.
+  following    Follow[]  @relation("follower")
+  // Rows where this user is the one being followed.
+  followers    Follow[]  @relation("following")
+}
+
+// The shape the Prisma session store library expects.
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}
+
+enum FollowStatus {
+  PENDING
+  ACCEPTED
+}
+
+// A follow starts as a request. It counts once the other person accepts.
+model Follow {
+  follower    User         @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  followerId  Int
+  following   User         @relation("following", fields: [followingId], references: [id], onDelete: Cascade)
+  followingId Int
+  status      FollowStatus @default(PENDING)
+  createdAt   DateTime     @default(now())
+
+  // One row at most for each pair, in each direction.
+  @@id([followerId, followingId])
+  @@index([followingId, status])
+}
+
+model Post {
+  id        Int       @id @default(autoincrement())
+  body      String    @db.VarChar(1000)
+  createdAt DateTime  @default(now())
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId  Int
+  comments  Comment[]
+  likes     Like[]
+
+  @@index([authorId, id])
+}
+
+// The pair is the key, so a user can like a post only once.
+model Like {
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId    Int
+  createdAt DateTime @default(now())
+
+  @@id([userId, postId])
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  body      String   @db.VarChar(500)
+  createdAt DateTime @default(now())
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  postId    Int
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  authorId  Int
+
+  @@index([postId, id])
+}
