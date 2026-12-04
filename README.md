@@ -5,6 +5,8 @@ A small social site, built for
 Kuier is Afrikaans for visiting someone. It is its own small site and does
 not copy the look of any real one.
 
+![A feed of posts in the Kuier social site, each with its author, likes and comments](docs/screenshot.jpg)
+
 ## What it does
 
 - **Sign in to see anything.** A visitor can reach only the log in and sign
