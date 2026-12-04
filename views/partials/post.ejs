@@ -1,0 +1,24 @@
+<%# One post: content, author, likes and comments. Needs post and returnTo. %>
+<article class="post" id="post-<%= post.id %>">
+  <header class="post-head">
+    <img class="avatar" src="<%= avatarUrl(post.author) %>" alt="" width="44" height="44">
+    <p class="post-by">
+      <a class="name" href="/users/<%= post.author.username %>"><%= post.author.displayName %></a>
+      <span class="muted">@<%= post.author.username %></span>
+    </p>
+    <a class="muted post-time" href="/posts/<%= post.id %>"><time datetime="<%= post.createdAt.toISOString() %>"><%= formatDate(post.createdAt) %></time></a>
+  </header>
+  <p class="post-body"><%= post.body %></p>
+  <footer class="post-foot">
+    <form method="POST" action="/posts/<%= post.id %>/like">
+      <input type="hidden" name="returnTo" value="<%= returnTo %>">
+      <% const liked = post.likes.length > 0 %>
+      <button type="submit" class="like<%= liked ? ' on' : '' %>" aria-pressed="<%= liked %>"><%= liked ? 'Liked' : 'Like' %><span class="visually-hidden"> the post by <%= post.author.displayName %> from <%= formatDate(post.createdAt) %></span></button>
+    </form>
+    <span><%= plural(post._count.likes, 'like') %></span>
+    <a href="/posts/<%= post.id %>#comments"><%= plural(post._count.comments, 'comment') %><span class="visually-hidden"> on the post by <%= post.author.displayName %> from <%= formatDate(post.createdAt) %></span></a>
+    <% if (post.authorId === currentUser.id) { %>
+      <a class="danger-link" href="/posts/<%= post.id %>/delete">Delete<span class="visually-hidden"> your post from <%= formatDate(post.createdAt) %></span></a>
+    <% } %>
+  </footer>
+</article>

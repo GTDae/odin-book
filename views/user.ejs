@@ -1,0 +1,23 @@
+<%- include('partials/top') %>
+    <div class="profile" id="user-<%= user.username %>">
+      <img class="avatar large" src="<%= avatarUrl(user) %>" alt="" width="96" height="96">
+      <div class="profile-main">
+        <h1><%= user.displayName %></h1>
+        <p class="muted">@<%= user.username %> · Joined <time datetime="<%= user.createdAt.toISOString() %>"><%= formatDate(user.createdAt) %></time></p>
+        <% if (user.bio) { %><p class="post-body"><%= user.bio %></p><% } %>
+        <p class="muted"><%= plural(followers, 'follower') %> · Following <%= following %> · <%= plural(posts.length, 'post') %></p>
+        <% if (user.id === currentUser.id) { %>
+          <p><a class="button" href="/profile/edit">Edit your profile</a></p>
+        <% } else { %>
+          <%- include('partials/follow', { user, relation }) %>
+        <% } %>
+      </div>
+    </div>
+    <h2>Posts</h2>
+    <% if (posts.length === 0) { %>
+      <p class="muted">No posts yet.</p>
+    <% } %>
+    <% posts.forEach((post) => { %>
+      <%- include('partials/post', { post }) %>
+    <% }) %>
+<%- include('partials/bottom') %>

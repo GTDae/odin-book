@@ -1,0 +1,18 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+    <% if (users.length === 0) { %>
+      <p>Nobody else is here yet.</p>
+    <% } %>
+    <ul class="people">
+      <% users.forEach((user) => { %>
+        <li class="person" id="user-<%= user.username %>">
+          <img class="avatar" src="<%= avatarUrl(user) %>" alt="" width="44" height="44">
+          <p class="person-main">
+            <a class="name" href="/users/<%= user.username %>"><%= user.displayName %></a>
+            <span class="muted">@<%= user.username %></span>
+          </p>
+          <%- include('partials/follow', { user, relation: relations.get(user.id) }) %>
+        </li>
+      <% }) %>
+    </ul>
+<%- include('partials/bottom') %>

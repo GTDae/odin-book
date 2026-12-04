@@ -1,0 +1,33 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+    <%- include('partials/post', { post }) %>
+    <section id="comments" aria-labelledby="comments-title">
+      <h2 id="comments-title"><%= plural(comments.length, 'comment') %></h2>
+      <ol class="comments">
+        <% comments.forEach((comment) => { %>
+          <li class="comment" id="comment-<%= comment.id %>">
+            <img class="avatar small" src="<%= avatarUrl(comment.author) %>" alt="" width="32" height="32">
+            <div class="comment-main">
+              <p class="post-by">
+                <a class="name" href="/users/<%= comment.author.username %>"><%= comment.author.displayName %></a>
+                <time class="muted" datetime="<%= comment.createdAt.toISOString() %>"><%= formatDate(comment.createdAt) %></time>
+              </p>
+              <p class="post-body"><%= comment.body %></p>
+              <% if (comment.authorId === currentUser.id || post.authorId === currentUser.id) { %>
+                <form method="POST" action="/comments/<%= comment.id %>/delete">
+                  <button type="submit" class="link-button">Delete<span class="visually-hidden"> the comment by <%= comment.author.displayName %> from <%= formatDate(comment.createdAt) %></span></button>
+                </form>
+              <% } %>
+            </div>
+          </li>
+        <% }) %>
+      </ol>
+      <%- include('partials/errors') %>
+      <form method="POST" action="/posts/<%= post.id %>/comments" class="composer">
+        <label for="body">Add a comment</label>
+        <textarea id="body" name="body" rows="2" maxlength="500" required><%= draft %></textarea>
+        <button type="submit">Comment</button>
+      </form>
+    </section>
+    <p><a href="/">Back to your feed</a></p>
+<%- include('partials/bottom') %>

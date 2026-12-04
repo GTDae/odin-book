@@ -1,0 +1,9 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+    <blockquote class="post-body quote"><%= post.body %></blockquote>
+    <p>Its <%= plural(post._count.likes, 'like') %> and <%= plural(post._count.comments, 'comment') %> will go with it. This cannot be undone.</p>
+    <form method="POST" action="/posts/<%= post.id %>/delete" class="actions">
+      <button type="submit" class="danger">Delete the post</button>
+      <a href="/posts/<%= post.id %>">Keep it</a>
+    </form>
+<%- include('partials/bottom') %>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Kuier</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">Kuier</a>
+    <nav aria-label="Main">
+      <% if (locals.currentUser) { %>
+        <a href="/">Feed</a>
+        <a href="/users">People</a>
+        <a href="/requests">Requests<% if (requestCount > 0) { %> <span class="badge"><%= requestCount %><span class="visually-hidden"> waiting</span></span><% } %></a>
+        <a href="/users/<%= currentUser.username %>" class="me"><img class="avatar tiny" src="<%= avatarUrl(currentUser) %>" alt="" width="28" height="28"><%= currentUser.displayName %></a>
+        <form method="POST" action="/log-out"><button type="submit" class="secondary">Log out</button></form>
+      <% } else { %>
+        <a href="/log-in">Log in</a>
+        <a href="/sign-up">Sign up</a>
+      <% } %>
+    </nav>
+  </header>
+  <main id="main">

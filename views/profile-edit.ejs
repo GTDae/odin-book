@@ -1,0 +1,31 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+    <% if (saved) { %><p class="saved" role="status">Saved.</p><% } %>
+    <% if (currentUser.isGuest) { %>
+      <p>You are using the shared guest account, so its profile cannot be changed. <a href="/sign-up">Sign up</a> after logging out to have your own.</p>
+    <% } else { %>
+      <%- include('partials/errors') %>
+      <div class="picture">
+        <img class="avatar large" src="<%= avatarUrl(currentUser) %>" alt="Your profile picture" width="96" height="96">
+        <form method="POST" action="/profile/picture">
+          <p class="muted">Your picture is drawn from your username. Not keen on it?</p>
+          <button type="submit" class="secondary">Draw a new picture</button>
+        </form>
+      </div>
+      <form method="POST" action="/profile/edit" class="form">
+        <p class="hint">Your username is @<%= currentUser.username %>. It cannot be changed.</p>
+        <div class="field">
+          <label for="displayName">Display name</label>
+          <input id="displayName" name="displayName" required maxlength="40" autocomplete="nickname" value="<%= values.displayName %>">
+        </div>
+        <div class="field">
+          <label for="bio">Bio</label>
+          <textarea id="bio" name="bio" rows="3" maxlength="300"><%= values.bio %></textarea>
+        </div>
+        <p class="actions">
+          <button type="submit">Save profile</button>
+          <a href="/users/<%= currentUser.username %>">See your profile</a>
+        </p>
+      </form>
+    <% } %>
+<%- include('partials/bottom') %>

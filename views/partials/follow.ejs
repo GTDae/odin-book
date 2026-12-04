@@ -1,0 +1,29 @@
+<%# The right button for how the logged in user stands with this user.
+    Needs user, relation ({ mine, theirs }) and returnTo. %>
+<div class="follow">
+  <% if (relation.theirs === 'PENDING') { %>
+    <span class="muted">Wants to follow you</span>
+    <form method="POST" action="/requests/<%= user.username %>/accept">
+      <input type="hidden" name="returnTo" value="<%= returnTo %>">
+      <button type="submit">Accept<span class="visually-hidden"> <%= user.displayName %>'s request</span></button>
+    </form>
+    <form method="POST" action="/requests/<%= user.username %>/decline">
+      <input type="hidden" name="returnTo" value="<%= returnTo %>">
+      <button type="submit" class="secondary">Decline<span class="visually-hidden"> <%= user.displayName %>'s request</span></button>
+    </form>
+  <% } else if (relation.theirs === 'ACCEPTED') { %>
+    <span class="muted">Follows you</span>
+  <% } %>
+  <% if (relation.mine === null) { %>
+    <form method="POST" action="/users/<%= user.username %>/follow">
+      <input type="hidden" name="returnTo" value="<%= returnTo %>">
+      <button type="submit">Follow<span class="visually-hidden"> <%= user.displayName %></span></button>
+    </form>
+  <% } else { %>
+    <span class="state"><%= relation.mine === 'PENDING' ? 'Requested' : 'Following' %></span>
+    <form method="POST" action="/users/<%= user.username %>/unfollow">
+      <input type="hidden" name="returnTo" value="<%= returnTo %>">
+      <button type="submit" class="secondary"><%= relation.mine === 'PENDING' ? 'Cancel request' : 'Unfollow' %><span class="visually-hidden"> <%= relation.mine === 'PENDING' ? 'to' : '' %> <%= user.displayName %></span></button>
+    </form>
+  <% } %>
+</div>

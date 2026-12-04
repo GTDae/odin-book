@@ -1,0 +1,27 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+    <% if (requests.length === 0) { %>
+      <p>Nobody is waiting for an answer.</p>
+    <% } else { %>
+      <p class="muted">These people would like to follow you. Accepting lets your posts show in their feed.</p>
+    <% } %>
+    <ul class="people">
+      <% requests.forEach(({ follower }) => { %>
+        <li class="person">
+          <img class="avatar" src="<%= avatarUrl(follower) %>" alt="" width="44" height="44">
+          <p class="person-main">
+            <a class="name" href="/users/<%= follower.username %>"><%= follower.displayName %></a>
+            <span class="muted">@<%= follower.username %></span>
+          </p>
+          <div class="follow">
+            <form method="POST" action="/requests/<%= follower.username %>/accept">
+              <button type="submit">Accept<span class="visually-hidden"> <%= follower.displayName %>'s request</span></button>
+            </form>
+            <form method="POST" action="/requests/<%= follower.username %>/decline">
+              <button type="submit" class="secondary">Decline<span class="visually-hidden"> <%= follower.displayName %>'s request</span></button>
+            </form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+<%- include('partials/bottom') %>

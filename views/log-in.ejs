@@ -1,0 +1,24 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+    <p class="muted">Kuier is a small place to post and follow people. You need to log in to see anything.</p>
+    <%- include('partials/errors') %>
+    <form method="POST" action="/log-in" class="form">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" required autocomplete="username" autocapitalize="none" spellcheck="false" value="<%= username %>">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password">
+      </div>
+      <p class="actions">
+        <button type="submit">Log in</button>
+        <a href="/sign-up">Sign up</a>
+      </p>
+    </form>
+    <form method="POST" action="/guest" class="guest">
+      <h2>Just looking?</h2>
+      <p class="muted">Come in without an account. The guest account is shared by everyone who uses it.</p>
+      <button type="submit" class="secondary">Look around as a guest</button>
+    </form>
+<%- include('partials/bottom') %>

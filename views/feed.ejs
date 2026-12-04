@@ -1,0 +1,19 @@
+<%- include('partials/top') %>
+    <h1><%= title %></h1>
+    <%- include('partials/errors') %>
+    <form method="POST" action="/posts" class="composer">
+      <label for="body">What is happening?</label>
+      <textarea id="body" name="body" rows="3" maxlength="1000" required><%= draft %></textarea>
+      <button type="submit">Post</button>
+    </form>
+    <h2 class="visually-hidden">Recent posts</h2>
+    <% if (posts.length === 0) { %>
+      <p>Nothing here yet. Write a post, or <a href="/users">find people to follow</a>.</p>
+    <% } %>
+    <% posts.forEach((post) => { %>
+      <%- include('partials/post', { post }) %>
+    <% }) %>
+    <% if (older) { %>
+      <p><a href="/?before=<%= older %>">Older posts</a></p>
+    <% } %>
+<%- include('partials/bottom') %>
